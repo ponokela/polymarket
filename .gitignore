@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Data files (large CSVs — optional, remove these lines if you want them tracked)
+# fed_rates_history.csv
+# treasury_yields.csv
