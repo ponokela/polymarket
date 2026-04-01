@@ -166,7 +166,9 @@ def build_dataset() -> pd.DataFrame:
         print(f"\nEvent {event_id}: {title!r} ({len(markets)} markets)")
 
         # Only keep markets with specific bps outcome questions
-        markets = [m for m in markets if "bps" in m.get("question", "").lower()]
+        markets = [m for m in markets if
+                   "bps"       in m.get("question", "").lower() or
+                   "no change" in m.get("question", "").lower()]
 
         for mkt in markets:
             question   = mkt.get("question", "")
@@ -213,6 +215,7 @@ def build_dataset() -> pd.DataFrame:
     df = pd.DataFrame(rows)
     df["date"] = pd.to_datetime(df["date"])
     df = df.sort_values(["event_id", "market_question", "date"]).reset_index(drop=True)
+    df = df.drop_duplicates(subset=["event_id", "date", "market_question"]).reset_index(drop=True)
     return df
 
 

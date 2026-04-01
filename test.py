@@ -51,17 +51,15 @@ def main():
     print(f"\nShape: {df.shape}")
     print(f"Columns: {list(df.columns)}")
 
-    # total_prices = df.groupby(["event_title", "date", "time_to_expiry_days"])["price"].sum().reset_index()
-    # alt_prices = df.groupby(["event_title", "date", "time_to_expiry_days"])["price"].sum().reset_index()
-    
-    # print(total_prices.head())
-    # print(alt_prices.head())
+    total_prices = df.groupby(["event_title", "date", "time_to_expiry_days"])["price"].sum().reset_index()
+
+    print(total_prices.head())
 
     # print(df[(df["event_id"] == "10098") & (df["date"] == "2024-04-04")][["market_question", "price"]])
 
-    df[(df["event_id"] == "10098") & (df["date"] == "2024-04-04")][["market_question", "price"]]
+    # df[(df["event_id"] == "10098") & (df["date"] == "2024-04-04")][["market_question", "price"]]
 
-    print(df[["market_question", "time_to_expiry_days", "price"]].sort_values("time_to_expiry_days").head(20).to_string())
+    # print(df[["event_id", "market_question", "time_to_expiry_days", "price"]].sort_values(["market_question", "time_to_expiry_days"]).head(20).to_string())
 
 if __name__ == "__main__":
     main()
